@@ -341,17 +341,16 @@
 
 html{background:#faf9f7}body{margin:0;font-family:School,Hebrew,system-ui;color:#193349}main.rwc-shell{width:min(calc(100% - 32px),974px);margin:22px auto 30px}body #rwc-app{background:#fff}#rwc-device-status{padding:.12rem 0 .3rem;background:#fff} @media(max-width:450px){main.rwc-shell{width:calc(100% - 32px);margin-top:10px}}
 /* Scope the bilingual treatment to the two welcome-screen headings. */
-#rwc-app .rwc-bilingual-heading { display:inline-flex; flex:0 0 auto; align-items:baseline; column-gap:.28em; white-space:nowrap; }
-#rwc-app .rwc-bilingual-heading > bdi { font-family:Hebrew,Arial,sans-serif; font-size:.79em; font-weight:500; }
+#rwc-app .rwc-bilingual-heading { display:inline-flex; flex:0 0 auto; align-items:baseline; column-gap:.42em; white-space:nowrap; }
+#rwc-app .rwc-bilingual-heading > bdi { font-family:HebrewHeadingRegular,Hebrew,Arial,sans-serif; font-size:.64em; font-weight:400; color:#535954; }
 #rwc-app .rwc-bilingual-heading > i { font-style:normal; font-weight:400; font-size:.82em; }
 #rwc-app .rwc-sets-progress { font-family:Hebrew,Arial,sans-serif; }
 #rwc-app .rwc-progress-completed { font-family:Hebrew,Arial,sans-serif; text-align:left; line-height:1.35; }
 #rwc-app .rwc-progress-practice > .practice-label { line-height:1.28; }
 @media(max-width:540px) {
  #rwc-app .rwc-journey-title { display:grid; justify-content:stretch; gap:0; margin:.7rem 0 .33rem; }
- #rwc-app .rwc-journey-title > .rwc-bilingual-heading { justify-self:start; padding:0; font-size:clamp(20px,6.22vw,25px); column-gap:.23em; letter-spacing:-.017em; }
+ #rwc-app .rwc-journey-title > .rwc-bilingual-heading { justify-self:start; padding:0; font-size:clamp(20px,6.22vw,25px); column-gap:.33em; letter-spacing:-.017em; }
  #rwc-app .rwc-journey-title > .rwc-sets-progress { text-align:left; font-size:.81rem; line-height:1.18; padding-top:.22rem; }
- #rwc-app .rwc-bilingual-heading > bdi { font-size:.82em; letter-spacing:-.012em; }
  #rwc-app .rwc-journey li { grid-template-columns:32px minmax(0,1fr); gap:clamp(5px,1.9vw,9px); }
  #rwc-app .rwc-journey::before { left:15px; }
  #rwc-app .rwc-journey .rwc-number { width:32px; height:32px; font-size:1.065rem; }
@@ -359,18 +358,15 @@ html{background:#faf9f7}body{margin:0;font-family:School,Hebrew,system-ui;color:
  #rwc-app .rwc-journey .rwc-stage-card strong { font-size:clamp(14px,3.86vw,16px); }
  #rwc-app .rwc-journey .rwc-stage-card .rwc-lettergroup { font-size:clamp(22px,6.33vw,26px); letter-spacing:.022em; }
  #rwc-app .rwc-myprogress>.progress { gap:4px 5px; }
- #rwc-app .rwc-myprogress .progress h2.rwc-bilingual-heading { font-size:clamp(19.5px,5.47vw,24px); column-gap:.22em; letter-spacing:-.023em; }
- #rwc-app .rwc-myprogress .progress>.star { white-space:nowrap; flex:none; }
+ #rwc-app .rwc-myprogress .progress h2.rwc-bilingual-heading { font-size:clamp(19.5px,5.47vw,24px); column-gap:.35em; letter-spacing:-.018em; }
  #rwc-app .rwc-progress-completed { margin-top:.15rem; }
  #rwc-app .rwc-progress-practice { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.18rem .45rem; margin-top:.35rem; }
  #rwc-app .rwc-progress-practice > .practice-label { order:1; margin:0; font-size:clamp(.94rem,4.19vw,1.06rem); }
  #rwc-app .rwc-progress-practice > .words { margin:0; }
  #rwc-app .rwc-progress-practice .rwc-hardword { font-size:clamp(20px,5.45vw,23px); line-height:1.25; padding:.12rem .43rem; }
- #rwc-app .rwc-myprogress>.row:not(:empty) { padding-top:.32rem; gap:.26rem .35rem; }
 }
 @media(max-width:344px) {
  #rwc-app .rwc-myprogress .progress { margin-inline:-3px; }
- #rwc-app .rwc-myprogress .progress h2.rwc-bilingual-heading { column-gap:.17em; }
 }
 /* A narrow embedded viewer has less usable width than the pupil page. */
 #rwc-app { container-type:inline-size; }
@@ -378,6 +374,28 @@ html{background:#faf9f7}body{margin:0;font-family:School,Hebrew,system-ui;color:
  #rwc-reading-journey.rwc-bilingual-heading { font-size:19px; }
  #rwc-app .rwc-journey-title > .rwc-bilingual-heading { font-size:19px; }
  #rwc-app .rwc-myprogress .progress h2.rwc-bilingual-heading { font-size:18px; }
+}
+
+/* Keep progress information and actions aligned across the full panel. */
+#rwc-app .rwc-myprogress>.progress { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.3rem .9rem; }
+#rwc-app .rwc-myprogress .progress h2.rwc-bilingual-heading { justify-self:start; }
+#rwc-app .rwc-progress-stats { display:flex; align-items:center; justify-content:flex-end; gap:clamp(.38rem,1.7vw,.9rem); justify-self:end; white-space:nowrap; }
+#rwc-app .rwc-progress-stats .rwc-progress-completed { text-align:right; margin:0; font-size:clamp(.85rem,3.8vw,.98rem); }
+#rwc-app .rwc-myprogress .rwc-progress-practice { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.18rem .65rem; margin-top:.35rem; }
+#rwc-app .rwc-myprogress .rwc-progress-practice > .practice-label { order:1; margin:0; }
+#rwc-app .rwc-myprogress .rwc-progress-practice > .words { margin:0; }
+#rwc-app .rwc-progress-actions:empty { display:none; }
+#rwc-app .rwc-progress-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end; row-gap:.4rem; column-gap:.68rem; padding-top:.45rem; }
+#rwc-app .rwc-progress-actions > button { grid-row:1; max-width:100%; }
+#rwc-app .rwc-progress-actions > [data-act=resume] { grid-column:1; justify-self:start; }
+#rwc-app .rwc-progress-actions > [data-act=difficult] { grid-column:2; justify-self:center; }
+#rwc-app .rwc-progress-actions > [data-act=reset] { grid-column:3; justify-self:end; text-align:end; padding-inline:.2rem; }
+@container (max-width:490px) {
+ #rwc-app .rwc-myprogress>.progress:has(.has-entries) { grid-template-columns:1fr; row-gap:.18rem; }
+ #rwc-app .rwc-progress-actions { grid-template-columns:minmax(0,1fr) auto; gap:.35rem .65rem; }
+ #rwc-app .rwc-progress-actions > [data-act=resume] { grid-column:1 / -1; grid-row:auto; }
+ #rwc-app .rwc-progress-actions > [data-act=difficult] { grid-column:1; grid-row:auto; justify-self:center; }
+ #rwc-app .rwc-progress-actions > [data-act=reset] { grid-column:2; grid-row:auto; }
 }
 </style></head><body data-offline="no"><main class="rwc-shell" aria-label="Read with Confidence"><div id="rwc-app"></div><p class="rwc-storage" role="status" id="rwc-device-status"></p><noscript>Please enable JavaScript to play.</noscript></main><script>(function(){"use strict";
 const {AUDIO,PICTURES}=(function(){
@@ -980,7 +998,7 @@ function mountStage(dash,starter,store,mode={}){
  const passed=g=>g.ready&&count(g,groupTasks(g))===groupTasks(g).length;
  function hero(title,stamp){return `<header class="hero ${page==='home'?'rwc-cover':'rwc-minihero'}"><div><span class="eyebrow">${stamp}</span><h1 tabindex="-1">${title}</h1>${page==='home'?'<p class="rwc-he-title" lang="he" dir="rtl">קוראים בביטחון</p>':''}</div>${page==='home'?`<figure class="rwc-cover-art"><img class="rwc-book" src="${book}" alt="Watercolor illustration of an open book"><figcaption class="rwc-book-tagline"><span>Small steps.</span> <span>Big success.</span></figcaption></figure>`:''}</header>`;}
  function journey(){const done=G.filter(passed).length;return `<div class="rwc-journey-title"><h2 class="main-title rwc-bilingual-heading" id="rwc-reading-journey" tabindex="-1" dir="ltr">Reading Journey <i aria-hidden="true">·</i> <bdi lang="he" dir="rtl">מסלול הקריאה</bdi></h2><span lang="he" dir="rtl" class="rwc-sets-progress">הושלמו ${done} מתוך 4 סטים</span></div><ol class="rwc-journey">${G.map(g=>`<li><span class="rwc-number" aria-hidden="true">${g.number}</span><button type="button" data-act="stage" data-val="${g.id}" class="rwc-stage-card${passed(g)?' rwc-stage-done':''}"><strong>Set ${g.number}</strong><span class="rwc-lettergroup">${colorWord(g.added)}</span><span class="rwc-stage-status">${passed(g)?tick:''}</span></button></li>`).join('')}</ol>`;}
- function progress(){const entries=Object.keys(d.completed).length, words=Object.keys(d.difficult);return `<section class="panel rwc-myprogress"><div class="progress"><h2 class="rwc-bilingual-heading" dir="ltr">My Progress <i aria-hidden="true">·</i> <bdi lang="he" dir="rtl">ההתקדמות שלי</bdi></h2><span class="star" aria-label="כוכבים: ${d.stars}">★ ${d.stars}</span></div>${entries?`<p class="rwc-progress-completed" lang="he" dir="rtl">${entries===1?'הושלם תרגול אחד':'הושלמו '+entries+' תרגולים'}</p>`:''}${words.length?`<div class="rwc-progress-practice"><p class="practice-label" lang="he" dir="rtl">מילים לתרגול נוסף</p><div class="words">${words.map(w=>`<span class="rwc-hardword">${colorWord(w)}</span>`).join('')}</div></div>`:''}<div class="row">${resumable(d.last)?b('resume',hab('המשיכו מהמקום שעצרתם'),'primary'):''}${words.length?b('difficult',hab('תרגלו מילים שוב')):''}${entries||resumable(d.last)?b('reset',hab('אפסו התקדמות'),'link'):''}</div>${confirm?`<div class="notice" dir="rtl" lang="he">למחוק את ההתקדמות? <div class="row">${b('reset-yes',hab('מחקו'))}${b('reset-no',hab('בטלו'),'link')}</div></div>`:''}</section>`;}
+ function progress(){const entries=Object.keys(d.completed).length, words=Object.keys(d.difficult);return `<section class="panel rwc-myprogress"><div class="progress"><h2 class="rwc-bilingual-heading" dir="ltr">My Progress <i aria-hidden="true">·</i> <bdi lang="he" dir="rtl">ההתקדמות שלי</bdi></h2><div class="rwc-progress-stats${entries?' has-entries':''}"><span class="star" aria-label="כוכבים: ${d.stars}">★ ${d.stars}</span>${entries?`<p class="rwc-progress-completed" lang="he" dir="rtl">${entries===1?'הושלם תרגול אחד':'הושלמו '+entries+' תרגולים'}</p>`:''}</div></div>${words.length?`<div class="rwc-progress-practice"><p class="practice-label" lang="he" dir="rtl">מילים לתרגול נוסף</p><div class="words">${words.map(w=>`<span class="rwc-hardword">${colorWord(w)}</span>`).join('')}</div></div>`:''}<div class="rwc-progress-actions">${resumable(d.last)?b('resume',hab('המשיכו מהמקום שעצרתם'),'primary'):''}${words.length?b('difficult',hab('תרגלו מילים שוב')):''}${entries||resumable(d.last)?b('reset',hab('אפסו התקדמות'),'link'):''}</div>${confirm?`<div class="notice" dir="rtl" lang="he">למחוק את ההתקדמות? <div class="row">${b('reset-yes',hab('מחקו'))}${b('reset-no',hab('בטלו'),'link')}</div></div>`:''}</section>`;}
  let rewardStarSerial=0;
  function goldStar(sparkle=false){
   const id=`rwcStar${++rewardStarSerial}`;
